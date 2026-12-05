@@ -24,7 +24,7 @@ Scanner_OBJC_FILES = main.m SCController.m SCScanner.m SCViews.m \
 	SCAppearance.m SCPDFWriter.m
 Scanner_HEADER_FILES = SCController.h SCScanner.h SCViews.h SCAppearance.h \
 	SCPDFWriter.h
-Scanner_RESOURCE_FILES = Resources/Scanner.png
+Scanner_RESOURCE_FILES = Resources/Scanner.png Resources/Scanner.help
 Scanner_APPLICATION_ICON = Scanner.png
 Scanner_OBJCFLAGS = -Wall -Wextra -Wno-unused-parameter
 Scanner_INCLUDE_DIRS = -IHelper -IHelper/mig

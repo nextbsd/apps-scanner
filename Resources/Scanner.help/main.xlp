@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scanner Help: the book Help shows for Scanner (Help → Scanner Help).
+     The format is XLP; see nextbsd/apps-help's README. -->
+<document>
+<header>
+  <title>Scanner Help</title>
+</header>
+
+<chapter id="scanning" name="Scanning" keywords="scan overview glass colour grey black white resolution dpi">
+<p>Scanner scans documents and photos. The scanners it finds, connected
+with USB or on your network, are listed at the left; it keeps looking for
+as long as it is open, so one you turn on later appears by itself. The
+glass is in the middle, and the settings are at the right.</p>
+
+<aside>
+  <h2>From the keyboard</h2>
+  <table>
+    <tr><td><kbd>Return</kbd></td><td>Scan</td></tr>
+    <tr><td><kbd>⌘W</kbd></td><td>Close the window</td></tr>
+  </table>
+  <related>
+    <ref id="pages">Several pages in one PDF</ref>
+    <ref id="trouble">If something doesn't work</ref>
+  </related>
+</aside>
+
+<img src="scanner-window.png" width="560"/>
+
+<ol>
+  <li>Put what you want to scan on the glass and click <b>Overview</b> for
+    a quick look at it.</li>
+  <li>To scan only part of the glass, drag a box over it in the overview.
+    <b>View › Whole Glass</b> scans all of it again. You can also choose a
+    paper size, such as A4 or US Letter, under <b>Size</b>.</li>
+  <li>Choose the <b>Kind</b>: <b>Colour</b>, <b>Grey</b> or <b>B&amp;W</b>
+    (black and white, for text), and the <b>Resolution</b>. 300 dpi suits
+    most documents.</li>
+  <li>Click <b>Scan</b>. While it scans, the button says <b>Cancel</b>.</li>
+</ol>
+</chapter>
+
+<chapter id="saving" name="Where scans are saved" keywords="save format pdf png jpeg tiff folder name preview">
+<p>Each scan is saved as soon as it is made, with the settings at the
+right:</p>
+<ul>
+  <li><b>Format</b>: PDF, PNG, JPEG or TIFF.</li>
+  <li><b>Save to</b>: Documents, your pictures folder or Desktop, or
+    <b>Other…</b> to choose another folder, which is then added to the
+    list.</li>
+  <li><b>Name</b>: “Scan” with the date and time, unless you type a name of
+    your own.</li>
+  <li><b>Open in Preview when done</b> opens each scan once it is
+    saved.</li>
+</ul>
+<p>Scanner remembers the kind, resolution, format and folder for next
+time.</p>
+</chapter>
+
+<chapter id="pages" name="Several pages in one PDF" keywords="pdf pages multi-page document combine add page reorder">
+<p>With <b>Format</b> set to PDF and <b>Combine pages into one PDF</b> on,
+the first scan starts a document instead of saving it:</p>
+<ol>
+  <li>Put the next page on the glass and click <b>Add Page</b>. Do this for
+    each page.</li>
+  <li>Drag the pages to put them in another order.</li>
+  <li>Click <b>Done: Save PDF</b> <kbd>Return</kbd> to save them as one
+    PDF, or <b>Cancel</b> <kbd>Esc</kbd> to throw them away.</li>
+</ol>
+<p>Each page is the size the paper was. If you quit with pages not yet
+saved, Scanner asks first.</p>
+</chapter>
+
+<chapter id="network" name="Network scanners" keywords="network scanner saned address add">
+<p>Scanner lists the network scanners it can find by itself. For one
+that isn't listed, choose <b>File › Add a Network
+Scanner…</b> and type the address of the scanner, or of a computer that
+shares its scanners, such as <code>scanner.local</code>.</p>
+<p>A scanner you add is added for your account only.</p>
+</chapter>
+
+<chapter id="trouble" name="If something doesn't work" keywords="problem no scanner found usb administrator error">
+<ul>
+  <li><b>“No scanner found”</b>: connect the scanner with USB and turn it
+    on, or make sure a network scanner is on the same network. Scanner
+    keeps looking and lists it when it appears. For a network scanner that
+    still isn't listed, click <b>Add a Network Scanner…</b>.</li>
+  <li><b>“An administrator needs to allow USB scanners”</b>: Scanner can
+    use a USB scanner when an administrator is signed in at this computer.
+    Sign in as an administrator to scan with it.</li>
+  <li><b>“Scanner couldn't open …”</b>: the scanner was found but didn't
+    answer. Turn it off and on again, then choose it in the list.</li>
+  <li><b>“The scan stopped”</b>, with the reason, or <b>“The scanner sent
+    no picture”</b>: click <b>Scan</b> to try again.</li>
+  <li><b>“Scanner couldn't save the scan”</b>: the folder couldn't be made,
+    or the file couldn't be written there. Choose another folder under
+    <b>Save to</b>.</li>
+</ul>
+</chapter>
+</document>
