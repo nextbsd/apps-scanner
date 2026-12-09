@@ -8,7 +8,7 @@
 #import "SCPDFWriter.h"
 #import "SCViews.h"
 
-static const CGFloat SCSidebarWidth = 210, SCInspectorWidth = 300;
+static const CGFloat SCSidebarWidth = 210, SCInspectorWidth = 340;
 
 /* Spacing from the theme's AppearanceMetrics.h (nextbsd/nextbsd#871). */
 #define SCSideMargin 24.0	/* METRICS_CONTENT_SIDE_MARGIN */
@@ -240,7 +240,7 @@ SCSubmenu (NSMenu *main, NSString *title)
 {
   NSButton *b = AUTORELEASE ([[NSButton alloc]
                                 initWithFrame:NSMakeRect (SCControlX - 4, y,
-                                                          182,
+                                                          SCControlWidth + 4,
                                                           SCCheckHeight)]);
   [b setButtonType:NSSwitchButton];
   [b setTitle:title];
