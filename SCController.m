@@ -8,7 +8,26 @@
 #import "SCPDFWriter.h"
 #import "SCViews.h"
 
-static const CGFloat SCSidebarWidth = 210, SCInspectorWidth = 300;
+static const CGFloat SCSidebarWidth = 210, SCInspectorWidth = 340;
+
+/* Spacing from the theme's AppearanceMetrics.h (nextbsd/nextbsd#871). */
+#define SCSideMargin 24.0	/* METRICS_CONTENT_SIDE_MARGIN */
+#define SCTopMargin 15.0	/* METRICS_CONTENT_TOP_MARGIN */
+#define SCBottomMargin 20.0	/* METRICS_CONTENT_BOTTOM_MARGIN */
+#define SCButtonHeight 20.0	/* METRICS_BUTTON_HEIGHT */
+#define SCButtonWidth 100.0	/* METRICS_BUTTON_MIN_WIDTH */
+#define SCButtonGap 12.0	/* METRICS_BUTTON_HORIZ_INTERSPACE */
+#define SCFieldHeight 22.0	/* METRICS_TEXT_INPUT_FIELD_HEIGHT */
+#define SCCheckHeight 18.0	/* METRICS_RADIO_BUTTON_SIZE */
+#define SCLabelGap 8.0		/* METRICS_SPACE_8: a control and its label */
+#define SCStackGap 16.0		/* METRICS_SPACE_16: two controls stacked */
+#define SCGroupGap 20.0		/* METRICS_SPACE_20: two groups */
+
+/* The inspector: labels right-aligned up to SCLabelRight, controls from
+   SCControlX to 24 from the window's right edge. */
+#define SCLabelRight 112.0
+#define SCControlX (SCLabelRight + SCLabelGap)
+#define SCControlWidth (SCInspectorWidth - SCSideMargin - SCControlX)
 
 enum { SCFormatPDF = 0, SCFormatPNG, SCFormatJPEG, SCFormatTIFF };
 
@@ -194,7 +213,9 @@ SCSubmenu (NSMenu *main, NSString *title)
 
 - (CGFloat)row:(NSString *)title y:(CGFloat)y
 {
-  NSTextField *l = [self label:title frame:NSMakeRect (8, y + 4, 104, 17)
+  NSTextField *l = [self label:title frame:NSMakeRect (SCSideMargin, y + 3,
+                                                      SCLabelRight
+                                                      - SCSideMargin, 17)
                             in:inspector];
 
   [l setAlignment:NSRightTextAlignment];
@@ -205,7 +226,9 @@ SCSubmenu (NSMenu *main, NSString *title)
 - (NSPopUpButton *)popupAt:(CGFloat)y
 {
   NSPopUpButton *p = AUTORELEASE ([[NSPopUpButton alloc]
-                                     initWithFrame:NSMakeRect (122, y, 162, 24)
+                                     initWithFrame:NSMakeRect (SCControlX, y,
+                                                               SCControlWidth,
+                                                               SCFieldHeight)
                                          pullsDown:NO]);
   [p setFont:SCFont (12, NO)];
   [p setTarget:self];
@@ -216,7 +239,9 @@ SCSubmenu (NSMenu *main, NSString *title)
 - (NSButton *)checkbox:(NSString *)title y:(CGFloat)y
 {
   NSButton *b = AUTORELEASE ([[NSButton alloc]
-                                initWithFrame:NSMakeRect (118, y, 182, 22)]);
+                                initWithFrame:NSMakeRect (SCControlX - 4, y,
+                                                          SCControlWidth + 4,
+                                                          SCCheckHeight)]);
   [b setButtonType:NSSwitchButton];
   [b setTitle:title];
   [b setFont:SCFont (12, NO)];
@@ -240,41 +265,46 @@ SCSubmenu (NSMenu *main, NSString *title)
 - (void)buildInspector:(NSRect)f
 {
   NSUserDefaults *d = [NSUserDefaults standardUserDefaults];
-  CGFloat y = 16, H = NSHeight (f);
+  CGFloat y = SCTopMargin, H = NSHeight (f);
   NSBox *line;
   int i;
 
   inspector = AUTORELEASE ([[SCFlippedView alloc] initWithFrame:f]);
   [inspector setAutoresizingMask:NSViewMinXMargin | NSViewHeightSizable];
 
-  deviceLabel = [self label:@"" frame:NSMakeRect (16, y, 268, 20) in:inspector];
+  deviceLabel = [self label:@"" frame:NSMakeRect (SCSideMargin, y,
+                                                  SCInspectorWidth
+                                                  - 2 * SCSideMargin, 20)
+                         in:inspector];
   [deviceLabel setFont:SCFont (14, YES)];
-  y += 30;
+  y += 20 + SCGroupGap;
 
   [self row:@"Kind" y:y];
   kindControl = AUTORELEASE ([[NSSegmentedControl alloc]
-                                initWithFrame:NSMakeRect (122, y, 162, 24)]);
+                                initWithFrame:NSMakeRect (SCControlX, y,
+                                                          SCControlWidth,
+                                                          SCFieldHeight)]);
   [kindControl setSegmentCount:3];
   [kindControl setLabel:@"Colour" forSegment:0];
   [kindControl setLabel:@"Grey" forSegment:1];
   [kindControl setLabel:@"B&W" forSegment:2];
   for (i = 0; i < 3; i++)
-    [kindControl setWidth:52 forSegment:i];
+    [kindControl setWidth:SCControlWidth / 3 forSegment:i];
   [kindControl setSelectedSegment:MAX (0, MIN (2, [d integerForKey:@"SCKind"]))];
   [kindControl setTarget:self];
   [kindControl setAction:@selector (settingChanged:)];
   [inspector addSubview:kindControl];
-  y += 31;
+  y += SCFieldHeight + SCStackGap;
 
   [self row:@"Resolution" y:y];
   resolutionPopup = [self popupAt:y];
   [resolutionPopup setAction:@selector (settingChanged:)];
-  y += 31;
+  y += SCFieldHeight + SCStackGap;
 
   [self row:@"Size" y:y];
   sizePopup = [self popupAt:y];
   [sizePopup setAction:@selector (sizeChosen:)];
-  y += 31;
+  y += SCFieldHeight + SCStackGap;
 
   [self row:@"Format" y:y];
   formatPopup = [self popupAt:y];
@@ -282,44 +312,60 @@ SCSubmenu (NSMenu *main, NSString *title)
                                            @"JPEG", @"TIFF", nil]];
   [formatPopup selectItemAtIndex:MAX (0, MIN (3, [d integerForKey:@"SCFormat"]))];
   [formatPopup setAction:@selector (settingChanged:)];
-  y += 29;
+  y += SCFieldHeight + SCStackGap;
 
   combineBox = [self checkbox:@"Combine pages into one PDF" y:y];
   [combineBox setState:[d objectForKey:@"SCCombine"]
                         ? [d boolForKey:@"SCCombine"] : YES];
   [combineBox setAction:@selector (settingChanged:)];
-  y += 29;
+  y += SCCheckHeight + SCStackGap;
 
   [self row:@"Save to" y:y];
   folderPopup = [self popupAt:y];
   [folderPopup setAction:@selector (folderChosen:)];
-  y += 31;
+  y += SCFieldHeight + SCStackGap;
 
   [self row:@"Name" y:y];
   nameField = AUTORELEASE ([[NSTextField alloc]
-                              initWithFrame:NSMakeRect (122, y, 162, 24)]);
+                              initWithFrame:NSMakeRect (SCControlX, y,
+                                                        SCControlWidth,
+                                                        SCFieldHeight)]);
   [nameField setFont:SCFont (12, NO)];
   [nameField setDelegate:(id)self];
   [inspector addSubview:nameField];
-  y += 29;
+  y += SCFieldHeight + SCStackGap;
 
   openBox = [self checkbox:@"Open in Preview when done" y:y];
   [openBox setState:[d objectForKey:@"SCOpenWhenDone"]
                      ? [d boolForKey:@"SCOpenWhenDone"] : YES];
   [openBox setAction:@selector (settingChanged:)];
 
-  /* The buttons, along the bottom. */
-  line = AUTORELEASE ([[NSBox alloc] initWithFrame:NSMakeRect (16, H - 61, 268, 1)]);
+  /* The buttons, along the bottom, a line 20 above them. */
+  line = AUTORELEASE ([[NSBox alloc]
+                        initWithFrame:NSMakeRect (SCSideMargin,
+                                                  H - SCBottomMargin
+                                                  - SCButtonHeight
+                                                  - SCGroupGap - 1,
+                                                  SCInspectorWidth
+                                                  - 2 * SCSideMargin, 1)]);
   [line setBoxType:NSBoxSeparator];
   [line setTitlePosition:NSNoTitle];
   [line setAutoresizingMask:NSViewMinYMargin];
   [inspector addSubview:line];
-  scanButton = [self button:@"Scan" frame:NSMakeRect (300 - 16 - 84, H - 46, 84, 30)
+  scanButton = [self button:@"Scan"
+                      frame:NSMakeRect (SCInspectorWidth - SCSideMargin
+                                        - SCButtonWidth,
+                                        H - SCBottomMargin - SCButtonHeight,
+                                        SCButtonWidth, SCButtonHeight)
                          in:inspector action:@selector (scan:)];
   [scanButton setKeyEquivalent:@"\r"];
   [scanButton setAutoresizingMask:NSViewMinYMargin];
   overviewButton = [self button:@"Overview"
-                          frame:NSMakeRect (300 - 16 - 84 - 8 - 96, H - 46, 96, 30)
+                          frame:NSMakeRect (SCInspectorWidth - SCSideMargin
+                                            - 2 * SCButtonWidth - SCButtonGap,
+                                            H - SCBottomMargin
+                                            - SCButtonHeight,
+                                            SCButtonWidth, SCButtonHeight)
                              in:inspector action:@selector (overview:)];
   [overviewButton setAutoresizingMask:NSViewMinYMargin];
 
@@ -334,24 +380,37 @@ SCSubmenu (NSMenu *main, NSString *title)
 
   pagesPane = AUTORELEASE ([[SCPagesPane alloc] initWithFrame:f]);
   [pagesPane setAutoresizingMask:NSViewWidthSizable | NSViewHeightSizable];
-  pagesTitle = [self label:@"" frame:NSMakeRect (28, 22, W - 56, 20) in:pagesPane];
+  pagesTitle = [self label:@"" frame:NSMakeRect (SCSideMargin, SCTopMargin,
+                                                 W - 2 * SCSideMargin, 20)
+                        in:pagesPane];
   [pagesTitle setFont:SCFont (14, YES)];
   [pagesTitle setAutoresizingMask:NSViewWidthSizable];
   pagesHint = [self label:@"Put the next page on the glass and click Add Page, "
                           @"or drag pages to reorder."
-                    frame:NSMakeRect (28, 44, W - 56, 17) in:pagesPane];
+                    frame:NSMakeRect (SCSideMargin, SCTopMargin + 22,
+                                      W - 2 * SCSideMargin, 17)
+                       in:pagesPane];
   [pagesHint setAutoresizingMask:NSViewWidthSizable];
   [labels addObject:pagesHint];
 
   pagesScroll = AUTORELEASE ([[NSScrollView alloc]
-                                initWithFrame:NSMakeRect (28, 74, W - 56, H - 74 - 64)]);
+                                initWithFrame:NSMakeRect (SCSideMargin,
+                                                          SCTopMargin + 22
+                                                          + 17 + SCGroupGap,
+                                                          W - 2 * SCSideMargin,
+                                                          H - SCTopMargin - 22
+                                                          - 17 - SCGroupGap
+                                                          - SCGroupGap
+                                                          - SCButtonHeight
+                                                          - SCBottomMargin)]);
   [pagesScroll setHasVerticalScroller:YES];
   [pagesScroll setAutohidesScrollers:YES];
   [pagesScroll setBorderType:NSNoBorder];
   [pagesScroll setDrawsBackground:NO];
   [pagesScroll setAutoresizingMask:NSViewWidthSizable | NSViewHeightSizable];
   pagesView = AUTORELEASE ([[SCPagesView alloc]
-                              initWithFrame:NSMakeRect (0, 0, W - 56 - 16, 200)]);
+                              initWithFrame:NSMakeRect (0, 0, W - 2 * SCSideMargin
+                                                        - 16, 200)]);
   [pagesView setTarget:self addAction:@selector (addPage:)];
   [pagesScroll setDocumentView:pagesView];
   [[pagesScroll contentView] setPostsFrameChangedNotifications:YES];
@@ -361,11 +420,18 @@ SCSubmenu (NSMenu *main, NSString *title)
          object:[pagesScroll contentView]];
   [pagesPane addSubview:pagesScroll];
 
-  done = [self button:@"Done: Save PDF" frame:NSMakeRect (W - 28 - 130, H - 52, 130, 30)
+  done = [self button:@"Done: Save PDF"
+                frame:NSMakeRect (W - SCSideMargin - 130,
+                                  H - SCBottomMargin - SCButtonHeight,
+                                  130, SCButtonHeight)
                    in:pagesPane action:@selector (savePages:)];
   [done setAutoresizingMask:NSViewMinXMargin | NSViewMinYMargin];
   [done setKeyEquivalent:@"\r"];
-  cancel = [self button:@"Cancel" frame:NSMakeRect (W - 28 - 130 - 8 - 90, H - 52, 90, 30)
+  cancel = [self button:@"Cancel"
+                  frame:NSMakeRect (W - SCSideMargin - 130 - SCButtonGap
+                                    - SCButtonWidth,
+                                    H - SCBottomMargin - SCButtonHeight,
+                                    SCButtonWidth, SCButtonHeight)
                      in:pagesPane action:@selector (cancelPages:)];
   [cancel setAutoresizingMask:NSViewMinXMargin | NSViewMinYMargin];
   [cancel setKeyEquivalent:@"\e"];
@@ -1101,8 +1167,14 @@ SCSubmenu (NSMenu *main, NSString *title)
 
   if (networkPanel == nil)
     {
+      /* From the top: the question, the field, the note; the buttons. */
+      const CGFloat pw = 420, tw = pw - 2 * SCSideMargin;
+      const CGFloat noteY = SCBottomMargin + SCButtonHeight + SCGroupGap;
+      const CGFloat fieldY = noteY + 17 + SCLabelGap;
+      const CGFloat askY = fieldY + SCFieldHeight + SCLabelGap;
+
       networkPanel = [[NSPanel alloc]
-          initWithContentRect:NSMakeRect (0, 0, 420, 170)
+          initWithContentRect:NSMakeRect (0, 0, pw, askY + 36 + SCTopMargin)
                     styleMask:NSTitledWindowMask
                       backing:NSBackingStoreBuffered
                         defer:YES];
@@ -1110,22 +1182,35 @@ SCSubmenu (NSMenu *main, NSString *title)
       v = [networkPanel contentView];
       l = [self label:@"Address of the scanner, or of a computer sharing "
                       @"its scanners with SANE (saned):"
-                frame:NSMakeRect (20, 108, 380, 36) in:v];
+                frame:NSMakeRect (SCSideMargin, askY, tw, 36) in:v];
       [l setTextColor:[NSColor controlTextColor]];
       networkField = AUTORELEASE ([[NSTextField alloc]
-                                     initWithFrame:NSMakeRect (20, 76, 380, 24)]);
+                                     initWithFrame:NSMakeRect (SCSideMargin, fieldY,
+                                                               tw,
+                                                               SCFieldHeight)]);
       [networkField setPlaceholderString:@"scanner.local or 192.168.1.20"];
       [v addSubview:networkField];
-      l = [self label:@"It is added for your account only." frame:NSMakeRect (20, 52, 380, 17)
-                   in:v];
+      l = [self label:@"It is added for your account only."
+                frame:NSMakeRect (SCSideMargin, noteY, tw, 17) in:v];
       [l setTextColor:[NSColor disabledControlTextColor]];
-      add = AUTORELEASE ([[NSButton alloc] initWithFrame:NSMakeRect (310, 12, 90, 30)]);
+      add = AUTORELEASE ([[NSButton alloc]
+                           initWithFrame:NSMakeRect (pw - SCSideMargin
+                                                     - SCButtonWidth,
+                                                     SCBottomMargin,
+                                                     SCButtonWidth,
+                                                     SCButtonHeight)]);
       [add setTitle:@"Add"];
       [add setKeyEquivalent:@"\r"];
       [add setTarget:self];
       [add setAction:@selector (networkAdd:)];
       [v addSubview:add];
-      cancel = AUTORELEASE ([[NSButton alloc] initWithFrame:NSMakeRect (212, 12, 90, 30)]);
+      cancel = AUTORELEASE ([[NSButton alloc]
+                              initWithFrame:NSMakeRect (pw - SCSideMargin
+                                                        - 2 * SCButtonWidth
+                                                        - SCButtonGap,
+                                                        SCBottomMargin,
+                                                        SCButtonWidth,
+                                                        SCButtonHeight)]);
       [cancel setTitle:@"Cancel"];
       [cancel setKeyEquivalent:@"\e"];
       [cancel setTarget:self];
