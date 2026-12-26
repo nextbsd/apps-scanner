@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Scanner Help (Help → Scanner Help), in Japanese: same ids and links
+     as ../main.xlp. The format is XLP; see nextbsd/apps-help's README. -->
+<document>
+<header>
+  <title>スキャナ ヘルプ</title>
+</header>
+
+<chapter id="scanning" name="スキャンする" keywords="scan overview glass colour grey black white resolution dpi スキャン プレビュー 原稿台 カラー グレイ 白黒 解像度">
+<p>スキャナで、書類や写真をスキャンします。見つかったスキャナ (USB で接続したものや、ネットワーク上のもの) は左に並びます。開いている間は探し続けるので、あとから電源を入れたスキャナも自動的に表示されます。中央が原稿台、右が設定です。</p>
+
+<aside>
+  <h2>キーボードで</h2>
+  <table>
+    <tr><td><kbd>Return</kbd></td><td>スキャン</td></tr>
+    <tr><td><kbd>⌘W</kbd></td><td>ウインドウを閉じる</td></tr>
+  </table>
+  <related>
+    <ref id="pages">複数のページを 1 つの PDF に</ref>
+    <ref id="trouble">うまくいかないとき</ref>
+  </related>
+</aside>
+
+<img src="scanner-window.png" width="560"/>
+
+<ol>
+  <li>スキャンしたいものを原稿台に置き、<b>プレビュー</b>をクリックして、ざっと確認します。</li>
+  <li>原稿台の一部だけをスキャンするには、プレビューの上で範囲をドラッグします。<b>表示 › 原稿台全体</b>で、また全体をスキャンするようになります。<b>サイズ</b>で、A4 や US Letter などの用紙サイズも選べます。</li>
+  <li><b>種類</b> (<b>カラー</b>、<b>グレイ</b>、文字向けの<b>白黒</b>) と<b>解像度</b>を選びます。たいていの書類には 300 dpi が適しています。</li>
+  <li><b>スキャン</b>をクリックします。スキャン中は、ボタンが<b>キャンセル</b>に変わります。</li>
+</ol>
+</chapter>
+
+<chapter id="saving" name="スキャンの保存先" keywords="save format pdf png jpeg tiff folder name preview 保存 フォーマット フォルダ 名前 プレビュー">
+<p>スキャンは、でき上がるとすぐに、右の設定に従って保存されます。</p>
+<ul>
+  <li><b>フォーマット</b>: PDF、PNG、JPEG、TIFF。</li>
+  <li><b>保存先</b>: Documents、イメージのフォルダ、Desktop。<b>その他...</b> で別のフォルダを選ぶと、そのフォルダも一覧に加わります。</li>
+  <li><b>名前</b>: 自分で入力しなければ、「Scan」に日付と時刻を付けた名前になります。</li>
+  <li><b>終わったらプレビューで開く</b>をオンにすると、保存したスキャンを毎回開きます。</li>
+</ul>
+<p>種類、解像度、フォーマット、フォルダは次回のために記憶されます。</p>
+</chapter>
+
+<chapter id="pages" name="複数のページを 1 つの PDF に" keywords="pdf pages multi-page document combine add page reorder ページ 複数 書類 まとめる 追加 並べ替え">
+<p><b>フォーマット</b>を PDF にして<b>ページを 1 つの PDF にまとめる</b>をオンにすると、最初のスキャンは保存されずに、書類の 1 ページ目になります。</p>
+<ol>
+  <li>次のページを原稿台に置いて、<b>ページを追加</b>をクリックします。これをページごとに繰り返します。</li>
+  <li>ページをドラッグすると順番を変えられます。</li>
+  <li><b>完了: PDF を保存</b> <kbd>Return</kbd> をクリックすると 1 つの PDF として保存し、<b>キャンセル</b> <kbd>Esc</kbd> をクリックすると捨てます。</li>
+</ol>
+<p>各ページは元の用紙の大きさになります。保存していないページがあるまま終了しようとすると、先に確認します。</p>
+</chapter>
+
+<chapter id="network" name="ネットワークスキャナ" keywords="network scanner saned address add ネットワーク スキャナ アドレス 追加">
+<p>スキャナは、自分で見つけられるネットワークスキャナを一覧に表示します。一覧にないものは、<b>ファイル › ネットワークスキャナを追加...</b> を選び、スキャナのアドレスか、スキャナを共有しているコンピュータのアドレス (<code>scanner.local</code> など) を入力します。</p>
+<p>追加したスキャナは、自分のアカウントにだけ追加されます。</p>
+</chapter>
+
+<chapter id="trouble" name="うまくいかないとき" keywords="problem no scanner found usb administrator error 問題 スキャナが見つかりません 管理者 エラー">
+<ul>
+  <li><b>「スキャナが見つかりません」</b>: スキャナを USB で接続して電源を入れるか、ネットワークスキャナが同じネットワークにあることを確かめてください。スキャナは探し続け、見つかると一覧に表示します。それでも表示されないネットワークスキャナは、<b>ネットワークスキャナを追加...</b> をクリックして追加します。</li>
+  <li><b>「管理者が USB スキャナを許可する必要があります」</b>: USB スキャナは、このコンピュータに管理者がサインインしているときに使えます。管理者としてサインインしてからスキャンしてください。</li>
+  <li><b>「... を開けませんでした」</b>: スキャナは見つかりましたが、応答しませんでした。電源を入れ直してから、一覧で選んでください。</li>
+  <li>理由付きの<b>「スキャンが止まりました」</b>、または<b>「スキャナからイメージが届きませんでした」</b>: <b>スキャン</b>をクリックしてやり直してください。</li>
+  <li><b>「スキャンを保存できませんでした」</b>: フォルダを作れなかったか、そこにファイルを書き込めませんでした。<b>保存先</b>で別のフォルダを選んでください。</li>
+</ul>
+</chapter>
+</document>
