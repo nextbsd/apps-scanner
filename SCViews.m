@@ -16,22 +16,57 @@ SCRound (NSRect r, CGFloat radius, NSColor *fill)
 }
 
 /* Words of s in lines no wider than width. */
-static NSArray *
+static /* Punctuation that must not start a line. */
+static BOOL
+SCClosing (unichar c)
+{
+  switch (c)
+    {
+    case 0x3001: case 0x3002: case 0xff0c: case 0xff0e: case 0x300d:
+    case 0x300f: case 0xff09: case 0xff01: case 0xff1f: case 0x30fb:
+    case 0x2026: case 0x30fc:
+      return YES;
+    default:
+      return NO;
+    }
+}
+
+NSArray *
 SCWrap (NSString *s, NSFont *font, CGFloat width)
 {
   NSMutableArray *lines = [NSMutableArray array];
-  NSEnumerator *e = [[s componentsSeparatedByString:@" "] objectEnumerator];
   NSMutableString *line = [NSMutableString string];
-  NSString *word;
+  NSUInteger i = 0, n = [s length];
 
-  while ((word = [e nextObject]) != nil)
+  /* Break at spaces, and also between CJK characters, which have no
+     spaces between words; closing punctuation stays with what it ends. */
+  while (i < n)
     {
-      NSString *tryLine = [line length]
-        ? [NSString stringWithFormat:@"%@ %@", line, word] : word;
+      NSUInteger j = i;
+      BOOL space = NO;
+      NSString *unit, *tryLine;
+
+      while (j < n && [s characterAtIndex:j] == ' ')
+        j++, space = YES;
+      i = j;
+      if (i >= n)
+        break;
+      if ([s characterAtIndex:j] >= 0x2e80)
+        j++;
+      else
+        while (j < n && [s characterAtIndex:j] != ' '
+               && [s characterAtIndex:j] < 0x2e80)
+          j++;
+      while (j < n && SCClosing ([s characterAtIndex:j]))
+        j++;
+      unit = [s substringWithRange:NSMakeRange (i, j - i)];
+      i = j;
+      tryLine = [line length] == 0 ? unit
+        : [NSString stringWithFormat:space ? @"%@ %@" : @"%@%@", line, unit];
       if ([line length] && SCTextSize (tryLine, font).width > width)
         {
           [lines addObject:AUTORELEASE ([line copy])];
-          [line setString:word];
+          [line setString:unit];
         }
       else
         [line setString:tryLine];
@@ -189,7 +224,7 @@ static const CGFloat SCRowTop = 30, SCRowHeight = 44;
   [SCLineColor () set];
   NSRectFillUsingOperation (NSMakeRect (NSMaxX (b) - 1, 0, 1, NSHeight (b)),
                             NSCompositeSourceOver);
-  SCDrawText (@"SCANNERS", NSMakePoint (18, 11), SCFont (10.5, YES), SCFaintColor ());
+  SCDrawText (NSLocalizedString(@"SCANNERS", nil), NSMakePoint (18, 11), SCFont (10.5, YES), SCFaintColor ());
 
   for (i = 0; i < [devices count]; i++)
     {
@@ -214,7 +249,7 @@ static const CGFloat SCRowTop = 30, SCRowHeight = 44;
         }
     }
   if ([devices count] == 0 && searched)
-    SCDrawText (@"None found", NSMakePoint (18, SCRowTop + 2), SCFont (12, NO),
+    SCDrawText (NSLocalizedString(@"None found", nil), NSMakePoint (18, SCRowTop + 2), SCFont (12, NO),
                 SCFaintColor ());
 
   /* Scanner keeps looking: the ring turns all the time. */
@@ -227,7 +262,7 @@ static const CGFloat SCRowTop = 30, SCRowHeight = 44;
   [ring setLineWidth:2];
   [SCAccentColor () set];
   [ring stroke];
-  SCDrawText (@"Looking for scanners…", NSMakePoint (35, y), SCFont (11.5, NO),
+  SCDrawText (NSLocalizedString(@"Looking for scanners…", nil), NSMakePoint (35, y), SCFont (11.5, NO),
               SCDimColor ());
 }
 
@@ -252,9 +287,9 @@ NSString *
 SCSizeString (NSSize mm, BOOL metric)
 {
   if (metric)
-    return [NSString stringWithFormat:@"%.1f × %.1f cm",
+    return [NSString stringWithFormat:NSLocalizedString(@"%.1f × %.1f cm", nil),
                      mm.width / 10.0, mm.height / 10.0];
-  return [NSString stringWithFormat:@"%.1f × %.1f in",
+  return [NSString stringWithFormat:NSLocalizedString(@"%.1f × %.1f in", nil),
                    mm.width / 25.4, mm.height / 25.4];
 }
 
@@ -362,7 +397,7 @@ SCSizeString (NSSize mm, BOOL metric)
 
   [SCPreviewColor () set];
   NSRectFill (r);
-  SCDrawText (@"Overview · drag a box to scan part of the glass",
+  SCDrawText (NSLocalizedString(@"Overview · drag a box to scan part of the glass", nil),
               NSMakePoint (14, 12), SCFont (11.5, NO), SCDimColor ());
 
   /* The glass, with a soft shadow. */
@@ -378,8 +413,8 @@ SCSizeString (NSSize mm, BOOL metric)
   else if (message == nil)
     {
       NSFont *f = SCFont (12, NO);
-      SCDrawCentredLines (SCWrap (@"Click Overview for a quick look at "
-                                  @"what's on the glass.", f, NSWidth (g) - 40),
+      SCDrawCentredLines (SCWrap (NSLocalizedString(@"Click Overview for a quick look at "
+                                  @"what's on the glass.", nil), f, NSWidth (g) - 40),
                           NSMidX (g), NSMidY (g) - 8, 17, f, SCHex (0x8d929c, 1));
     }
 
@@ -624,7 +659,7 @@ static const CGFloat SCThumbW = 110, SCThumbH = 142, SCGapX = 22, SCGapY = 18,
 - (void)drawPage:(NSInteger)i inCell:(NSRect)c alpha:(CGFloat)alpha
 {
   NSRect t = [self thumbRect:i inCell:c];
-  NSString *label = [NSString stringWithFormat:@"Page %ld", (long)i + 1];
+  NSString *label = [NSString stringWithFormat:NSLocalizedString(@"Page %ld", nil), (long)i + 1];
   NSFont *f = SCFont (11.5, YES);
 
   if (i == selected && alpha >= 1)
@@ -652,9 +687,9 @@ static const CGFloat SCThumbW = 110, SCThumbH = 142, SCGapX = 22, SCGapY = 18,
                                                          xRadius:4 yRadius:4];
   CGFloat dash[2] = { 6, 4 };
   NSFont *f = SCFont (11.5, YES);
-  NSString *label = busy >= 0 ? [NSString stringWithFormat:@"Scanning… %d%%",
+  NSString *label = busy >= 0 ? [NSString stringWithFormat:NSLocalizedString(@"Scanning… %d%%", nil),
                                           (int)(busy * 100)]
-                              : @"Add Page";
+                              : NSLocalizedString(@"Add Page", nil);
 
   for (i = 0; i < n; i++)
     [self drawPage:i inCell:[self cellRect:i] alpha:(i == dragging ? 0.35 : 1)];
@@ -803,15 +838,15 @@ static const CGFloat SCThumbW = 110, SCThumbH = 142, SCGapX = 22, SCGapY = 18,
   if ((self = [super initWithFrame:frame]) != nil)
     {
       button = [[NSButton alloc] initWithFrame:NSMakeRect (0, 0, 190, 28)];
-      [button setTitle:@"Add a Network Scanner…"];
+      [button setTitle:NSLocalizedString(@"Add a Network Scanner…", nil)];
       [button setBezelStyle:NSRoundedBezelStyle];
       [button sizeToFit];
       [self addSubview:button];
       RELEASE (button);
-      [self setTitle:@"No scanner found"
-                text:@"Connect a scanner with USB and turn it on, or make "
+      [self setTitle:NSLocalizedString(@"No scanner found", nil)
+                text:NSLocalizedString(@"Connect a scanner with USB and turn it on, or make "
                      @"sure a network scanner is on the same network. "
-                     @"Scanner keeps looking and lists it when it appears."];
+                     @"Scanner keeps looking and lists it when it appears.", nil)];
     }
   return self;
 }
