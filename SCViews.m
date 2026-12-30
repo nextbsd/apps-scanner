@@ -15,8 +15,7 @@ SCRound (NSRect r, CGFloat radius, NSColor *fill)
   [[NSBezierPath bezierPathWithRoundedRect:r xRadius:radius yRadius:radius] fill];
 }
 
-/* Words of s in lines no wider than width. */
-static /* Punctuation that must not start a line. */
+/* Punctuation that must not start a line. */
 static BOOL
 SCClosing (unichar c)
 {
@@ -31,7 +30,8 @@ SCClosing (unichar c)
     }
 }
 
-NSArray *
+/* Words of s in lines no wider than width. */
+static NSArray *
 SCWrap (NSString *s, NSFont *font, CGFloat width)
 {
   NSMutableArray *lines = [NSMutableArray array];
