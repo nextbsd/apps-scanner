@@ -102,8 +102,8 @@ SCNetworkHost (NSString *name)
   if ([name hasPrefix:@"test:"])
     {
       int n = [[name substringFromIndex:5] intValue];
-      t = n == 0 ? @"Test scanner"
-                 : [NSString stringWithFormat:@"Test scanner %d", n + 1];
+      t = n == 0 ? NSLocalizedString(@"Test scanner", nil)
+                 : [NSString stringWithFormat:NSLocalizedString(@"Test scanner %d", nil), n + 1];
     }
   else if ([vendor length] == 0 || [vendor isEqual:@"Noname"]
            || [vendor caseInsensitiveCompare:@"unknown"] == NSOrderedSame)
@@ -116,11 +116,11 @@ SCNetworkHost (NSString *name)
   if (host != nil)
     {
       d->network = YES;
-      NSString *where = [NSString stringWithFormat:@"Network, %@", host];
+      NSString *where = [NSString stringWithFormat:NSLocalizedString(@"Network, %@", nil), host];
       ASSIGN (d->detail, where);
     }
   else if ([name hasPrefix:@"test:"])
-    ASSIGN (d->detail, @"SANE test backend");
+    ASSIGN (d->detail, NSLocalizedString(@"SANE test backend", nil));
   else
     ASSIGN (d->detail, @"USB");
   return d;
@@ -525,15 +525,15 @@ SCSystemNetConf (NSString *userDir)
   if ([host length] == 0 || [host rangeOfCharacterFromSet:bad].location
                               != NSNotFound)
     {
-      *error = @"Type the name or address of the computer or scanner, such "
-               @"as scanner.local or 192.168.1.20.";
+      *error = NSLocalizedString(@"Type the name or address of the computer or scanner, such "
+               @"as scanner.local or 192.168.1.20.", nil);
       return NO;
     }
   if (![fm fileExistsAtPath:dir]
       && ![fm createDirectoryAtPath:dir withIntermediateDirectories:YES
                          attributes:nil error:NULL])
     {
-      *error = [NSString stringWithFormat:@"Scanner couldn't make %@.", dir];
+      *error = [NSString stringWithFormat:NSLocalizedString(@"Scanner couldn't make %@.", nil), dir];
       return NO;
     }
   text = [NSMutableString stringWithContentsOfFile:path];
@@ -564,7 +564,7 @@ SCSystemNetConf (NSString *userDir)
   [text appendFormat:@"# Added in Scanner\n%@\n", host];
   if (![text writeToFile:path atomically:YES])
     {
-      *error = [NSString stringWithFormat:@"Scanner couldn't write %@.", path];
+      *error = [NSString stringWithFormat:NSLocalizedString(@"Scanner couldn't write %@.", nil), path];
       return NO;
     }
   return YES;
@@ -823,10 +823,10 @@ SCSystemNetConf (NSString *userDir)
           handle = NULL;
           [info setObject:status == SANE_STATUS_ACCESS_DENIED
                 ? [NSString stringWithFormat:
-                     @"An administrator needs to allow USB scanners "
-                     @"before Scanner can use %@.",
+                     NSLocalizedString(@"An administrator needs to allow USB scanners "
+                     @"before Scanner can use %@.", nil),
                      device ? [device title] : name]
-                : [NSString stringWithFormat:@"Scanner couldn't open %@: %s.",
+                : [NSString stringWithFormat:NSLocalizedString(@"Scanner couldn't open %@: %s.", nil),
                               device ? [device title] : name,
                               sane_strstatus (status)]
                    forKey:SCErrorKey];
@@ -911,7 +911,7 @@ SCSystemNetConf (NSString *userDir)
       [result setObject:[NSNumber numberWithInt:r->kind] forKey:SCKindKey];
       if (handle == NULL)
         {
-          [result setObject:@"No scanner is open." forKey:SCErrorKey];
+          [result setObject:NSLocalizedString(@"No scanner is open.", nil) forKey:SCErrorKey];
           [self tell:@selector (scannerFinished:) with:result];
           return;
         }
@@ -977,12 +977,12 @@ SCSystemNetConf (NSString *userDir)
       if (cancelled || status == SANE_STATUS_CANCELLED)
         [result setObject:[NSNumber numberWithBool:YES] forKey:SCCancelledKey];
       else if (status != SANE_STATUS_GOOD)
-        error = [NSString stringWithFormat:@"The scan stopped: %s.",
+        error = [NSString stringWithFormat:NSLocalizedString(@"The scan stopped: %s.", nil),
                           sane_strstatus (status)];
       else if (width <= 0 || lines <= 0 || planes[0] == nil
                || (channels == 3 && frames > 1
                    && (planes[1] == nil || planes[2] == nil)))
-        error = @"The scanner sent no picture.";
+        error = NSLocalizedString(@"The scanner sent no picture.", nil);
       else
         {
           int samples = (frames > 1) ? 1 : channels;

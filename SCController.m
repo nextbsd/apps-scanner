@@ -39,15 +39,17 @@ typedef struct
   BOOL metric;
 } SCPaper;
 
+/* Marks text that is localized where it is used (extract-strings.py). */
+#define NBMark(s) s
 static SCPaper SCPapers[] = {
-  { @"US Letter", 215.9, 279.4, NO },
-  { @"US Legal", 215.9, 355.6, NO },
+  { NBMark(@"US Letter"), 215.9, 279.4, NO },
+  { NBMark(@"US Legal"), 215.9, 355.6, NO },
   { @"A4", 210, 297, YES },
   { @"A5", 148, 210, YES },
   { @"B5", 176, 250, YES },
-  { @"Photo 4 × 6 in", 101.6, 152.4, NO },
-  { @"Photo 5 × 7 in", 127, 177.8, NO },
-  { @"Photo 10 × 15 cm", 100, 150, YES },
+  { NBMark(@"Photo 4 × 6 in"), 101.6, 152.4, NO },
+  { NBMark(@"Photo 5 × 7 in"), 127, 177.8, NO },
+  { NBMark(@"Photo 10 × 15 cm"), 100, 150, YES },
 };
 static const int SCPaperCount = sizeof SCPapers / sizeof SCPapers[0];
 enum { SCSizeSelection = 1000, SCSizeWholeGlass = 1001 };
@@ -147,36 +149,36 @@ SCSubmenu (NSMenu *main, NSString *title)
 
 - (void)buildMenu
 {
-  NSMenu *main = AUTORELEASE ([[NSMenu alloc] initWithTitle:@"Scanner"]);
+  NSMenu *main = AUTORELEASE ([[NSMenu alloc] initWithTitle:NSLocalizedString(@"Scanner", nil)]);
   NSMenu *m;
 
-  m = SCSubmenu (main, @"Scanner");
-  SCItem (m, @"About Scanner", @selector (orderFrontStandardAboutPanel:), nil, nil);
-  SCItem (m, @"Hide", @selector (hide:), @"h", nil);
-  SCItem (m, @"Quit", @selector (terminate:), @"q", nil);
+  m = SCSubmenu (main, NSLocalizedString(@"Scanner", nil));
+  SCItem (m, NSLocalizedString(@"About Scanner", nil), @selector (orderFrontStandardAboutPanel:), nil, nil);
+  SCItem (m, NSLocalizedString(@"Hide", nil), @selector (hide:), @"h", nil);
+  SCItem (m, NSLocalizedString(@"Quit", nil), @selector (terminate:), @"q", nil);
 
-  m = SCSubmenu (main, @"File");
-  SCItem (m, @"Overview", @selector (overview:), @"", self);
-  SCItem (m, @"Scan", @selector (scan:), @"", self);
-  SCItem (m, @"Add a Network Scanner…", @selector (addNetworkScanner:), nil, self);
-  SCItem (m, @"Close", @selector (performClose:), @"w", nil);
+  m = SCSubmenu (main, NSLocalizedString(@"File", nil));
+  SCItem (m, NSLocalizedString(@"Overview", nil), @selector (overview:), @"", self);
+  SCItem (m, NSLocalizedString(@"Scan", nil), @selector (scan:), @"", self);
+  SCItem (m, NSLocalizedString(@"Add a Network Scanner…", nil), @selector (addNetworkScanner:), nil, self);
+  SCItem (m, NSLocalizedString(@"Close", nil), @selector (performClose:), @"w", nil);
 
-  m = SCSubmenu (main, @"Edit");
-  SCItem (m, @"Cut", @selector (cut:), @"x", nil);
-  SCItem (m, @"Copy", @selector (copy:), @"c", nil);
-  SCItem (m, @"Paste", @selector (paste:), @"v", nil);
-  SCItem (m, @"Select All", @selector (selectAll:), @"a", nil);
+  m = SCSubmenu (main, NSLocalizedString(@"Edit", nil));
+  SCItem (m, NSLocalizedString(@"Cut", nil), @selector (cut:), @"x", nil);
+  SCItem (m, NSLocalizedString(@"Copy", nil), @selector (copy:), @"c", nil);
+  SCItem (m, NSLocalizedString(@"Paste", nil), @selector (paste:), @"v", nil);
+  SCItem (m, NSLocalizedString(@"Select All", nil), @selector (selectAll:), @"a", nil);
 
-  m = SCSubmenu (main, @"View");
-  SCItem (m, @"Whole Glass", @selector (wholeGlass:), nil, self);
+  m = SCSubmenu (main, NSLocalizedString(@"View", nil));
+  SCItem (m, NSLocalizedString(@"Whole Glass", nil), @selector (wholeGlass:), nil, self);
 
-  m = SCSubmenu (main, @"Window");
-  SCItem (m, @"Minimize", @selector (performMiniaturize:), @"m", nil);
-  SCItem (m, @"Zoom", @selector (performZoom:), nil, nil);
+  m = SCSubmenu (main, NSLocalizedString(@"Window", nil));
+  SCItem (m, NSLocalizedString(@"Minimize", nil), @selector (performMiniaturize:), @"m", nil);
+  SCItem (m, NSLocalizedString(@"Zoom", nil), @selector (performZoom:), nil, nil);
   [NSApp setWindowsMenu:m];
 
-  m = SCSubmenu (main, @"Help");
-  SCItem (m, @"Scanner Help", @selector (showHelp:), @"?", nil);
+  m = SCSubmenu (main, NSLocalizedString(@"Help", nil));
+  SCItem (m, NSLocalizedString(@"Scanner Help", nil), @selector (showHelp:), @"?", nil);
 
   [NSApp setMainMenu:main];
 }
@@ -279,15 +281,15 @@ SCSubmenu (NSMenu *main, NSString *title)
   [deviceLabel setFont:SCFont (14, YES)];
   y += 20 + SCGroupGap;
 
-  [self row:@"Kind" y:y];
+  [self row:NSLocalizedString(@"Kind", nil) y:y];
   kindControl = AUTORELEASE ([[NSSegmentedControl alloc]
                                 initWithFrame:NSMakeRect (SCControlX, y,
                                                           SCControlWidth,
                                                           SCFieldHeight)]);
   [kindControl setSegmentCount:3];
-  [kindControl setLabel:@"Colour" forSegment:0];
-  [kindControl setLabel:@"Grey" forSegment:1];
-  [kindControl setLabel:@"B&W" forSegment:2];
+  [kindControl setLabel:NSLocalizedString(@"Colour", nil) forSegment:0];
+  [kindControl setLabel:NSLocalizedString(@"Grey", nil) forSegment:1];
+  [kindControl setLabel:NSLocalizedString(@"B&W", nil) forSegment:2];
   for (i = 0; i < 3; i++)
     [kindControl setWidth:SCControlWidth / 3 forSegment:i];
   [kindControl setSelectedSegment:MAX (0, MIN (2, [d integerForKey:@"SCKind"]))];
@@ -296,17 +298,17 @@ SCSubmenu (NSMenu *main, NSString *title)
   [inspector addSubview:kindControl];
   y += SCFieldHeight + SCStackGap;
 
-  [self row:@"Resolution" y:y];
+  [self row:NSLocalizedString(@"Resolution", nil) y:y];
   resolutionPopup = [self popupAt:y];
   [resolutionPopup setAction:@selector (settingChanged:)];
   y += SCFieldHeight + SCStackGap;
 
-  [self row:@"Size" y:y];
+  [self row:NSLocalizedString(@"Size", nil) y:y];
   sizePopup = [self popupAt:y];
   [sizePopup setAction:@selector (sizeChosen:)];
   y += SCFieldHeight + SCStackGap;
 
-  [self row:@"Format" y:y];
+  [self row:NSLocalizedString(@"Format", nil) y:y];
   formatPopup = [self popupAt:y];
   [formatPopup addItemsWithTitles:[NSArray arrayWithObjects:@"PDF", @"PNG",
                                            @"JPEG", @"TIFF", nil]];
@@ -314,18 +316,18 @@ SCSubmenu (NSMenu *main, NSString *title)
   [formatPopup setAction:@selector (settingChanged:)];
   y += SCFieldHeight + SCStackGap;
 
-  combineBox = [self checkbox:@"Combine pages into one PDF" y:y];
+  combineBox = [self checkbox:NSLocalizedString(@"Combine pages into one PDF", nil) y:y];
   [combineBox setState:[d objectForKey:@"SCCombine"]
                         ? [d boolForKey:@"SCCombine"] : YES];
   [combineBox setAction:@selector (settingChanged:)];
   y += SCCheckHeight + SCStackGap;
 
-  [self row:@"Save to" y:y];
+  [self row:NSLocalizedString(@"Save to", nil) y:y];
   folderPopup = [self popupAt:y];
   [folderPopup setAction:@selector (folderChosen:)];
   y += SCFieldHeight + SCStackGap;
 
-  [self row:@"Name" y:y];
+  [self row:NSLocalizedString(@"Name", nil) y:y];
   nameField = AUTORELEASE ([[NSTextField alloc]
                               initWithFrame:NSMakeRect (SCControlX, y,
                                                         SCControlWidth,
@@ -335,7 +337,7 @@ SCSubmenu (NSMenu *main, NSString *title)
   [inspector addSubview:nameField];
   y += SCFieldHeight + SCStackGap;
 
-  openBox = [self checkbox:@"Open in Preview when done" y:y];
+  openBox = [self checkbox:NSLocalizedString(@"Open in Preview when done", nil) y:y];
   [openBox setState:[d objectForKey:@"SCOpenWhenDone"]
                      ? [d boolForKey:@"SCOpenWhenDone"] : YES];
   [openBox setAction:@selector (settingChanged:)];
@@ -352,7 +354,7 @@ SCSubmenu (NSMenu *main, NSString *title)
   [line setTitlePosition:NSNoTitle];
   [line setAutoresizingMask:NSViewMinYMargin];
   [inspector addSubview:line];
-  scanButton = [self button:@"Scan"
+  scanButton = [self button:NSLocalizedString(@"Scan", nil)
                       frame:NSMakeRect (SCInspectorWidth - SCSideMargin
                                         - SCButtonWidth,
                                         H - SCBottomMargin - SCButtonHeight,
@@ -360,7 +362,7 @@ SCSubmenu (NSMenu *main, NSString *title)
                          in:inspector action:@selector (scan:)];
   [scanButton setKeyEquivalent:@"\r"];
   [scanButton setAutoresizingMask:NSViewMinYMargin];
-  overviewButton = [self button:@"Overview"
+  overviewButton = [self button:NSLocalizedString(@"Overview", nil)
                           frame:NSMakeRect (SCInspectorWidth - SCSideMargin
                                             - 2 * SCButtonWidth - SCButtonGap,
                                             H - SCBottomMargin
@@ -385,8 +387,8 @@ SCSubmenu (NSMenu *main, NSString *title)
                         in:pagesPane];
   [pagesTitle setFont:SCFont (14, YES)];
   [pagesTitle setAutoresizingMask:NSViewWidthSizable];
-  pagesHint = [self label:@"Put the next page on the glass and click Add Page, "
-                          @"or drag pages to reorder."
+  pagesHint = [self label:NSLocalizedString(@"Put the next page on the glass and click Add Page, "
+                          @"or drag pages to reorder.", nil)
                     frame:NSMakeRect (SCSideMargin, SCTopMargin + 22,
                                       W - 2 * SCSideMargin, 17)
                        in:pagesPane];
@@ -420,14 +422,14 @@ SCSubmenu (NSMenu *main, NSString *title)
          object:[pagesScroll contentView]];
   [pagesPane addSubview:pagesScroll];
 
-  done = [self button:@"Done: Save PDF"
+  done = [self button:NSLocalizedString(@"Done: Save PDF", nil)
                 frame:NSMakeRect (W - SCSideMargin - 130,
                                   H - SCBottomMargin - SCButtonHeight,
                                   130, SCButtonHeight)
                    in:pagesPane action:@selector (savePages:)];
   [done setAutoresizingMask:NSViewMinXMargin | NSViewMinYMargin];
   [done setKeyEquivalent:@"\r"];
-  cancel = [self button:@"Cancel"
+  cancel = [self button:NSLocalizedString(@"Cancel", nil)
                   frame:NSMakeRect (W - SCSideMargin - 130 - SCButtonGap
                                     - SCButtonWidth,
                                     H - SCBottomMargin - SCButtonHeight,
@@ -452,7 +454,7 @@ SCSubmenu (NSMenu *main, NSString *title)
                           | NSMiniaturizableWindowMask | NSResizableWindowMask
                   backing:NSBackingStoreBuffered
                     defer:NO];
-  [window setTitle:@"Scanner"];
+  [window setTitle:NSLocalizedString(@"Scanner", nil)];
   [window setReleasedWhenClosed:NO];
   [window setMinSize:NSMakeSize (900, 520)];
   [window setFrameAutosaveName:@"Scanner"];
@@ -481,9 +483,9 @@ SCSubmenu (NSMenu *main, NSString *title)
   [emptyPane setAutoresizingMask:NSViewWidthSizable | NSViewHeightSizable];
   [[emptyPane button] setTarget:self];
   [[emptyPane button] setAction:@selector (addNetworkScanner:)];
-  [emptyPane setTitle:@"Looking for scanners…"
-                 text:@"Scanner is looking for scanners connected with USB "
-                      @"and on the network."];
+  [emptyPane setTitle:NSLocalizedString(@"Looking for scanners…", nil)
+                 text:NSLocalizedString(@"Scanner is looking for scanners connected with USB "
+                      @"and on the network.", nil)];
   [[emptyPane button] setHidden:YES];
   [content addSubview:emptyPane];
 
@@ -537,9 +539,9 @@ SCSubmenu (NSMenu *main, NSString *title)
 - (NSApplicationTerminateReply)applicationShouldTerminate:(NSApplication *)app
 {
   if ([[pagesView pages] count] > 0
-      && NSRunAlertPanel (@"Quit without saving the pages?",
-                          @"The pages scanned so far haven't been saved as a PDF.",
-                          @"Cancel", @"Quit", nil) == NSAlertDefaultReturn)
+      && NSRunAlertPanel (NSLocalizedString(@"Quit without saving the pages?", nil),
+                          NSLocalizedString(@"The pages scanned so far haven't been saved as a PDF.", nil),
+                          NSLocalizedString(@"Cancel", nil), NSLocalizedString(@"Quit", nil), nil) == NSAlertDefaultReturn)
     return NSTerminateCancel;
   [scanner cancel];
   return NSTerminateNow;
@@ -582,18 +584,18 @@ SCSubmenu (NSMenu *main, NSString *title)
   [combineBox setEnabled:!busy && opened
                          && [formatPopup indexOfSelectedItem] == SCFormatPDF];
   [scanButton setEnabled:opened];
-  [scanButton setTitle:busy && !scanningPreview ? @"Cancel" : @"Scan"];
-  [overviewButton setTitle:busy && scanningPreview ? @"Cancel" : @"Overview"];
+  [scanButton setTitle:busy && !scanningPreview ? NSLocalizedString(@"Cancel", nil) : NSLocalizedString(@"Scan", nil)];
+  [overviewButton setTitle:busy && scanningPreview ? NSLocalizedString(@"Cancel", nil) : NSLocalizedString(@"Overview", nil)];
   [overviewButton setEnabled:opened && (!busy || scanningPreview)];
   if (busy && scanningPreview)
     [scanButton setEnabled:NO];
   [deviceLabel setStringValue:current ? [current title] : @""];
   [pagesTitle setStringValue:
-                [NSString stringWithFormat:@"%@.pdf · %lu page%@",
-                          [self fileName], (unsigned long)n, n == 1 ? @"" : @"s"]];
+                [NSString stringWithFormat:n == 1 ? NSLocalizedString(@"%@.pdf · %lu page", nil) : NSLocalizedString(@"%@.pdf · %lu pages", nil),
+                          [self fileName], (unsigned long)n]];
   [window setTitle:havePages && current
-                   ? [NSString stringWithFormat:@"Scanner — %@", [current title]]
-                   : @"Scanner"];
+                   ? [NSString stringWithFormat:NSLocalizedString(@"Scanner — %@", nil), [current title]]
+                   : NSLocalizedString(@"Scanner", nil)];
 }
 
 - (void)save:(NSString *)key value:(id)v
@@ -639,7 +641,7 @@ SCSubmenu (NSMenu *main, NSString *title)
   [resolutionPopup removeAllItems];
   while ((n = [e nextObject]) != nil)
     {
-      [resolutionPopup addItemWithTitle:[NSString stringWithFormat:@"%d dpi",
+      [resolutionPopup addItemWithTitle:[NSString stringWithFormat:NSLocalizedString(@"%d dpi", nil),
                                                   [n intValue]]];
       [[resolutionPopup lastItem] setTag:[n intValue]];
     }
@@ -656,11 +658,11 @@ SCSubmenu (NSMenu *main, NSString *title)
   [sizePopup removeAllItems];
   if (!NSIsEmptyRect (sel) && paper < 0)
     {
-      [sizePopup addItemWithTitle:[NSString stringWithFormat:@"Selection: %@",
+      [sizePopup addItemWithTitle:[NSString stringWithFormat:NSLocalizedString(@"Selection: %@", nil),
                                             SCSizeString (sel.size, metric)]];
       [[sizePopup lastItem] setTag:SCSizeSelection];
     }
-  [sizePopup addItemWithTitle:@"Whole glass"];
+  [sizePopup addItemWithTitle:NSLocalizedString(@"Whole glass", nil)];
   [[sizePopup lastItem] setTag:SCSizeWholeGlass];
   /* The locale's papers first; only those that fit on the glass. */
   for (pass = 0; pass < 2; pass++)
@@ -668,7 +670,7 @@ SCSubmenu (NSMenu *main, NSString *title)
       if ((SCPapers[i].metric == metric) == (pass == 0)
           && SCPapers[i].w <= glass.width + 1 && SCPapers[i].h <= glass.height + 1)
         {
-          [sizePopup addItemWithTitle:SCPapers[i].name];
+          [sizePopup addItemWithTitle:NSLocalizedString (SCPapers[i].name, nil)];
           [[sizePopup lastItem] setTag:i];
         }
   if (!NSIsEmptyRect (sel) && paper < 0)
@@ -758,7 +760,7 @@ SCSubmenu (NSMenu *main, NSString *title)
       [[folderPopup lastItem] setTag:i];
     }
   [[folderPopup menu] addItem:[NSMenuItem separatorItem]];
-  [folderPopup addItemWithTitle:@"Other…"];
+  [folderPopup addItemWithTitle:NSLocalizedString(@"Other…", nil)];
   [[folderPopup lastItem] setTag:SCFolderOther];
   [folderPopup selectItemAtIndex:0];
   for (i = 0; chosen != nil && i < [paths count]; i++)
@@ -777,8 +779,8 @@ SCSubmenu (NSMenu *main, NSString *title)
       [panel setCanChooseDirectories:YES];
       [panel setCanChooseFiles:NO];
       [panel setAllowsMultipleSelection:NO];
-      [panel setTitle:@"Save Scans To"];
-      [panel setPrompt:@"Choose"];
+      [panel setTitle:NSLocalizedString(@"Save Scans To", nil)];
+      [panel setPrompt:NSLocalizedString(@"Choose", nil)];
       if ([panel runModalForDirectory:NSHomeDirectory () file:nil types:nil]
           == NSOKButton && [panel filename] != nil)
         {
@@ -807,7 +809,7 @@ SCSubmenu (NSMenu *main, NSString *title)
 - (void)newName
 {
   NSString *name = [[NSCalendarDate calendarDate]
-                     descriptionWithCalendarFormat:@"Scan %Y-%m-%d at %H.%M"];
+                     descriptionWithCalendarFormat:NSLocalizedString(@"Scan %Y-%m-%d at %H.%M", nil)];
 
   if (defaultName == nil || [[nameField stringValue] isEqual:defaultName]
       || [[nameField stringValue] length] == 0)
@@ -822,7 +824,7 @@ SCSubmenu (NSMenu *main, NSString *title)
                     [NSCharacterSet whitespaceAndNewlineCharacterSet]];
 
   n = [[n componentsSeparatedByString:@"/"] componentsJoinedByString:@"-"];
-  return [n length] ? n : @"Scan";
+  return [n length] ? n : NSLocalizedString(@"Scan", nil);
 }
 
 - (void)controlTextDidChange:(NSNotification *)note
@@ -882,18 +884,18 @@ SCSubmenu (NSMenu *main, NSString *title)
   if (searched && [[info objectForKey:@"needsAdmin"] boolValue])
     {
       /* A USB device is there that Scanner may not open. */
-      [emptyPane setTitle:@"No scanner found"
-                     text:@"An administrator needs to allow USB scanners "
+      [emptyPane setTitle:NSLocalizedString(@"No scanner found", nil)
+                     text:NSLocalizedString(@"An administrator needs to allow USB scanners "
                           @"before Scanner can use the USB device that is "
-                          @"connected. Scanner keeps looking."];
+                          @"connected. Scanner keeps looking.", nil)];
       [[emptyPane button] setHidden:NO];
     }
   else if (searched)
     {
-      [emptyPane setTitle:@"No scanner found"
-                     text:@"Connect a scanner with USB and turn it on, or make "
+      [emptyPane setTitle:NSLocalizedString(@"No scanner found", nil)
+                     text:NSLocalizedString(@"Connect a scanner with USB and turn it on, or make "
                           @"sure a network scanner is on the same network. "
-                          @"Scanner keeps looking and lists it when it appears."];
+                          @"Scanner keeps looking and lists it when it appears.", nil)];
       [[emptyPane button] setHidden:NO];
     }
   [self update];
@@ -911,7 +913,7 @@ SCSubmenu (NSMenu *main, NSString *title)
   [preview setImage:nil];
   [preview setSelection:NSZeroRect];
   paper = -1;
-  [preview setMessage:[NSString stringWithFormat:@"Opening %@…", [current title]]
+  [preview setMessage:[NSString stringWithFormat:NSLocalizedString(@"Opening %@…", nil), [current title]]
              progress:-1];
   [scanner openDevice:[current saneName]];
   [self update];
@@ -960,7 +962,7 @@ SCSubmenu (NSMenu *main, NSString *title)
   if (![pagesPane isHidden])
     [pagesView setBusy:0];
   else
-    [preview setMessage:isPreview ? @"Overview…" : @"Scanning…" progress:0];
+    [preview setMessage:isPreview ? NSLocalizedString(@"Overview…", nil) : NSLocalizedString(@"Scanning…", nil) progress:0];
   [scanner scan:r];
   [self update];
 }
@@ -996,7 +998,7 @@ SCSubmenu (NSMenu *main, NSString *title)
     [pagesView setBusy:f];
   else
     [preview setMessage:[NSString stringWithFormat:@"%@ %d%%",
-                                  scanningPreview ? @"Overview…" : @"Scanning…",
+                                  scanningPreview ? NSLocalizedString(@"Overview…", nil) : NSLocalizedString(@"Scanning…", nil),
                                   (int)(f * 100)]
                progress:f];
 }
@@ -1051,8 +1053,8 @@ SCSubmenu (NSMenu *main, NSString *title)
   if ([fm createDirectoryAtPath:dir withIntermediateDirectories:YES
                      attributes:nil error:NULL])
     return YES;
-  NSRunAlertPanel (@"Scanner couldn't save the scan",
-                   @"The folder %@ doesn't exist and couldn't be made.",
+  NSRunAlertPanel (NSLocalizedString(@"Scanner couldn't save the scan", nil),
+                   NSLocalizedString(@"The folder %@ doesn't exist and couldn't be made.", nil),
                    @"OK", nil, nil, dir);
   return NO;
 }
@@ -1061,8 +1063,8 @@ SCSubmenu (NSMenu *main, NSString *title)
 {
   if (data == nil || ![data writeToFile:path atomically:YES])
     {
-      NSRunAlertPanel (@"Scanner couldn't save the scan",
-                       @"It couldn't be written to %@.", @"OK", nil, nil, path);
+      NSRunAlertPanel (NSLocalizedString(@"Scanner couldn't save the scan", nil),
+                       NSLocalizedString(@"It couldn't be written to %@.", nil), @"OK", nil, nil, path);
       return;
     }
   if ([openBox state])
@@ -1137,10 +1139,10 @@ SCSubmenu (NSMenu *main, NSString *title)
       return;
     }
   if (n > 0
-      && NSRunAlertPanel (@"Discard the pages?",
-                          @"The %lu page%@ scanned so far won't be saved.",
-                          @"Cancel", @"Discard", nil, (unsigned long)n,
-                          n == 1 ? @"" : @"s") == NSAlertDefaultReturn)
+      && NSRunAlertPanel (NSLocalizedString(@"Discard the pages?", nil),
+                          n == 1 ? NSLocalizedString(@"The %lu page scanned so far won't be saved.", nil)
+                                 : NSLocalizedString(@"The %lu pages scanned so far won't be saved.", nil),
+                          NSLocalizedString(@"Cancel", nil), NSLocalizedString(@"Discard", nil), nil, (unsigned long)n) == NSAlertDefaultReturn)
     return;
   [pagesView removeAllPages];
   [pagesPane setHidden:YES];
@@ -1178,19 +1180,19 @@ SCSubmenu (NSMenu *main, NSString *title)
                     styleMask:NSTitledWindowMask
                       backing:NSBackingStoreBuffered
                         defer:YES];
-      [networkPanel setTitle:@"Add a Network Scanner"];
+      [networkPanel setTitle:NSLocalizedString(@"Add a Network Scanner", nil)];
       v = [networkPanel contentView];
-      l = [self label:@"Address of the scanner, or of a computer sharing "
-                      @"its scanners with SANE (saned):"
+      l = [self label:NSLocalizedString(@"Address of the scanner, or of a computer sharing "
+                      @"its scanners with SANE (saned):", nil)
                 frame:NSMakeRect (SCSideMargin, askY, tw, 36) in:v];
       [l setTextColor:[NSColor controlTextColor]];
       networkField = AUTORELEASE ([[NSTextField alloc]
                                      initWithFrame:NSMakeRect (SCSideMargin, fieldY,
                                                                tw,
                                                                SCFieldHeight)]);
-      [networkField setPlaceholderString:@"scanner.local or 192.168.1.20"];
+      [networkField setPlaceholderString:NSLocalizedString(@"scanner.local or 192.168.1.20", nil)];
       [v addSubview:networkField];
-      l = [self label:@"It is added for your account only."
+      l = [self label:NSLocalizedString(@"It is added for your account only.", nil)
                 frame:NSMakeRect (SCSideMargin, noteY, tw, 17) in:v];
       [l setTextColor:[NSColor disabledControlTextColor]];
       add = AUTORELEASE ([[NSButton alloc]
@@ -1199,7 +1201,7 @@ SCSubmenu (NSMenu *main, NSString *title)
                                                      SCBottomMargin,
                                                      SCButtonWidth,
                                                      SCButtonHeight)]);
-      [add setTitle:@"Add"];
+      [add setTitle:NSLocalizedString(@"Add", nil)];
       [add setKeyEquivalent:@"\r"];
       [add setTarget:self];
       [add setAction:@selector (networkAdd:)];
@@ -1211,7 +1213,7 @@ SCSubmenu (NSMenu *main, NSString *title)
                                                         SCBottomMargin,
                                                         SCButtonWidth,
                                                         SCButtonHeight)]);
-      [cancel setTitle:@"Cancel"];
+      [cancel setTitle:NSLocalizedString(@"Cancel", nil)];
       [cancel setKeyEquivalent:@"\e"];
       [cancel setTarget:self];
       [cancel setAction:@selector (networkCancel:)];
@@ -1230,7 +1232,7 @@ SCSubmenu (NSMenu *main, NSString *title)
 
   if (![SCScanner addNetworkHost:[networkField stringValue] error:&error])
     {
-      NSRunAlertPanel (@"Scanner couldn't add it", @"%@", @"OK", nil, nil, error);
+      NSRunAlertPanel (NSLocalizedString(@"Scanner couldn't add it", nil), @"%@", @"OK", nil, nil, error);
       return;
     }
   [NSApp stopModal];

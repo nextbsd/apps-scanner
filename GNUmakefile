@@ -20,6 +20,8 @@ endif
 include $(GNUSTEP_MAKEFILES)/common.make
 
 APP_NAME = Scanner
+Scanner_LANGUAGES = English Japanese
+Scanner_LOCALIZED_RESOURCE_FILES = Localizable.strings
 Scanner_OBJC_FILES = main.m SCController.m SCScanner.m SCViews.m \
 	SCAppearance.m SCPDFWriter.m
 Scanner_HEADER_FILES = SCController.h SCScanner.h SCViews.h SCAppearance.h \

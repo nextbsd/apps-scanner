@@ -1,0 +1,361 @@
+/* SCController.m:45 */
+"US Letter" = "US Letter";
+
+/* SCController.m:46 */
+"US Legal" = "US Legal";
+
+/* SCController.m:50 */
+"Photo 4 × 6 in" = "Photo 4 × 6 in";
+
+/* SCController.m:51 */
+"Photo 5 × 7 in" = "Photo 5 × 7 in";
+
+/* SCController.m:52 */
+"Photo 10 × 15 cm" = "Photo 10 × 15 cm";
+
+/* SCController.m:152, SCController.m:155, SCController.m:457, SCController.m:598 */
+"Scanner" = "Scanner";
+
+/* SCController.m:156 */
+"About Scanner" = "About Scanner";
+
+/* SCController.m:157 */
+"Hide" = "Hide";
+
+/* SCController.m:158, SCController.m:544 */
+"Quit" = "Quit";
+
+/* SCController.m:160 */
+"File" = "File";
+
+/* SCController.m:161, SCController.m:365, SCController.m:588 */
+"Overview" = "Overview";
+
+/* SCController.m:162, SCController.m:357, SCController.m:587, SCController.m:827 */
+"Scan" = "Scan";
+
+/* SCController.m:163, SCViews.m:841 */
+"Add a Network Scanner…" = "Add a Network Scanner…";
+
+/* SCController.m:164 */
+"Close" = "Close";
+
+/* SCController.m:166 */
+"Edit" = "Edit";
+
+/* SCController.m:167 */
+"Cut" = "Cut";
+
+/* SCController.m:168 */
+"Copy" = "Copy";
+
+/* SCController.m:169 */
+"Paste" = "Paste";
+
+/* SCController.m:170 */
+"Select All" = "Select All";
+
+/* SCController.m:172 */
+"View" = "View";
+
+/* SCController.m:173 */
+"Whole Glass" = "Whole Glass";
+
+/* SCController.m:175 */
+"Window" = "Window";
+
+/* SCController.m:176 */
+"Minimize" = "Minimize";
+
+/* SCController.m:177 */
+"Zoom" = "Zoom";
+
+/* SCController.m:180 */
+"Help" = "Help";
+
+/* SCController.m:181 */
+"Scanner Help" = "Scanner Help";
+
+/* SCController.m:284 */
+"Kind" = "Kind";
+
+/* SCController.m:290 */
+"Colour" = "Colour";
+
+/* SCController.m:291 */
+"Grey" = "Grey";
+
+"B&W" = "B&W";
+
+/* SCController.m:301 */
+"Resolution" = "Resolution";
+
+/* SCController.m:306 */
+"Size" = "Size";
+
+/* SCController.m:311 */
+"Format" = "Format";
+
+/* SCController.m:319 */
+"Combine pages into one PDF" = "Combine pages into one PDF";
+
+/* SCController.m:325 */
+"Save to" = "Save to";
+
+/* SCController.m:330 */
+"Name" = "Name";
+
+/* SCController.m:340 */
+"Open in Preview when done" = "Open in Preview when done";
+
+/* SCController.m:390 */
+"Put the next page on the glass and click Add Page, or drag pages to reorder." = "Put the next page on the glass and click Add Page, or drag pages to reorder.";
+
+/* SCController.m:425 */
+"Done: Save PDF" = "Done: Save PDF";
+
+/* SCController.m:432, SCController.m:544, SCController.m:587, SCController.m:588, SCController.m:1145, SCController.m:1216, NBSettings/NBAuthorizationPanel.m:208, NBSettings/NBAuthorizationPanel.m:277 */
+"Cancel" = "Cancel";
+
+/* SCController.m:486, SCViews.m:265 */
+"Looking for scanners…" = "Looking for scanners…";
+
+/* SCController.m:487 */
+"Scanner is looking for scanners connected with USB and on the network." = "Scanner is looking for scanners connected with USB and on the network.";
+
+/* SCController.m:542 */
+"Quit without saving the pages?" = "Quit without saving the pages?";
+
+/* SCController.m:543 */
+"The pages scanned so far haven't been saved as a PDF." = "The pages scanned so far haven't been saved as a PDF.";
+
+/* SCController.m:594 */
+"%@.pdf · %lu page" = "%@.pdf · %lu page";
+
+/* SCController.m:594 */
+"%@.pdf · %lu pages" = "%@.pdf · %lu pages";
+
+/* SCController.m:597 */
+"Scanner — %@" = "Scanner — %@";
+
+/* SCController.m:644 */
+"%d dpi" = "%d dpi";
+
+/* SCController.m:661 */
+"Selection: %@" = "Selection: %@";
+
+/* SCController.m:665 */
+"Whole glass" = "Whole glass";
+
+/* SCController.m:763 */
+"Other…" = "Other…";
+
+/* SCController.m:782 */
+"Save Scans To" = "Save Scans To";
+
+/* SCController.m:783 */
+"Choose" = "Choose";
+
+/* SCController.m:812 */
+"Scan %Y-%m-%d at %H.%M" = "Scan %Y-%m-%d at %H.%M";
+
+/* SCController.m:887, SCController.m:895, SCViews.m:846 */
+"No scanner found" = "No scanner found";
+
+/* SCController.m:888 */
+"An administrator needs to allow USB scanners before Scanner can use the USB device that is connected. Scanner keeps looking." = "An administrator needs to allow USB scanners before Scanner can use the USB device that is connected. Scanner keeps looking.";
+
+/* SCController.m:896, SCViews.m:847 */
+"Connect a scanner with USB and turn it on, or make sure a network scanner is on the same network. Scanner keeps looking and lists it when it appears." = "Connect a scanner with USB and turn it on, or make sure a network scanner is on the same network. Scanner keeps looking and lists it when it appears.";
+
+/* SCController.m:916 */
+"Opening %@…" = "Opening %@…";
+
+/* SCController.m:965, SCController.m:1001 */
+"Overview…" = "Overview…";
+
+/* SCController.m:965, SCController.m:1001 */
+"Scanning…" = "Scanning…";
+
+/* SCController.m:1056, SCController.m:1066 */
+"Scanner couldn't save the scan" = "Scanner couldn't save the scan";
+
+/* SCController.m:1057 */
+"The folder %@ doesn't exist and couldn't be made." = "The folder %@ doesn't exist and couldn't be made.";
+
+/* SCController.m:1067 */
+"It couldn't be written to %@." = "It couldn't be written to %@.";
+
+/* SCController.m:1142 */
+"Discard the pages?" = "Discard the pages?";
+
+/* SCController.m:1143 */
+"The %lu page scanned so far won't be saved." = "The %lu page scanned so far won't be saved.";
+
+/* SCController.m:1144 */
+"The %lu pages scanned so far won't be saved." = "The %lu pages scanned so far won't be saved.";
+
+/* SCController.m:1145 */
+"Discard" = "Discard";
+
+/* SCController.m:1183 */
+"Add a Network Scanner" = "Add a Network Scanner";
+
+/* SCController.m:1185 */
+"Address of the scanner, or of a computer sharing its scanners with SANE (saned):" = "Address of the scanner, or of a computer sharing its scanners with SANE (saned):";
+
+/* SCController.m:1193 */
+"scanner.local or 192.168.1.20" = "scanner.local or 192.168.1.20";
+
+/* SCController.m:1195 */
+"It is added for your account only." = "It is added for your account only.";
+
+/* SCController.m:1204 */
+"Add" = "Add";
+
+/* SCController.m:1235 */
+"Scanner couldn't add it" = "Scanner couldn't add it";
+
+/* SCScanner.m:105 */
+"Test scanner" = "Test scanner";
+
+/* SCScanner.m:106 */
+"Test scanner %d" = "Test scanner %d";
+
+/* SCScanner.m:119 */
+"Network, %@" = "Network, %@";
+
+/* SCScanner.m:123 */
+"SANE test backend" = "SANE test backend";
+
+/* SCScanner.m:528 */
+"Type the name or address of the computer or scanner, such as scanner.local or 192.168.1.20." = "Type the name or address of the computer or scanner, such as scanner.local or 192.168.1.20.";
+
+/* SCScanner.m:536 */
+"Scanner couldn't make %@." = "Scanner couldn't make %@.";
+
+/* SCScanner.m:567 */
+"Scanner couldn't write %@." = "Scanner couldn't write %@.";
+
+/* SCScanner.m:826 */
+"An administrator needs to allow USB scanners before Scanner can use %@." = "An administrator needs to allow USB scanners before Scanner can use %@.";
+
+/* SCScanner.m:829 */
+"Scanner couldn't open %@: %s." = "Scanner couldn't open %@: %s.";
+
+/* SCScanner.m:914 */
+"No scanner is open." = "No scanner is open.";
+
+/* SCScanner.m:980 */
+"The scan stopped: %s." = "The scan stopped: %s.";
+
+/* SCScanner.m:985 */
+"The scanner sent no picture." = "The scanner sent no picture.";
+
+/* SCViews.m:227 */
+"SCANNERS" = "SCANNERS";
+
+/* SCViews.m:252 */
+"None found" = "None found";
+
+/* SCViews.m:290 */
+"%.1f × %.1f cm" = "%.1f × %.1f cm";
+
+/* SCViews.m:292 */
+"%.1f × %.1f in" = "%.1f × %.1f in";
+
+/* SCViews.m:400 */
+"Overview · drag a box to scan part of the glass" = "Overview · drag a box to scan part of the glass";
+
+/* SCViews.m:416 */
+"Click Overview for a quick look at what's on the glass." = "Click Overview for a quick look at what's on the glass.";
+
+/* SCViews.m:662 */
+"Page %ld" = "Page %ld";
+
+/* SCViews.m:690 */
+"Scanning… %d%%" = "Scanning… %d%%";
+
+/* SCViews.m:692 */
+"Add Page" = "Add Page";
+
+/* NBSettings/NBAuthorization.m:168 */
+"Done." = "Done.";
+
+/* NBSettings/NBAuthorization.m:170 */
+"Only the user at the computer's screen can change this." = "Only the user at the computer's screen can change this.";
+
+/* NBSettings/NBAuthorization.m:172 */
+"You aren't allowed to change this." = "You aren't allowed to change this.";
+
+/* NBSettings/NBAuthorization.m:174, NBSettings/NBAuthorizationPanel.m:459 */
+"Click the lock to make changes." = "Click the lock to make changes.";
+
+/* NBSettings/NBAuthorization.m:176 */
+"The name or password wasn't right." = "The name or password wasn't right.";
+
+/* NBSettings/NBAuthorization.m:178 */
+"That account isn't an administrator's." = "That account isn't an administrator's.";
+
+/* NBSettings/NBAuthorization.m:180 */
+"This setting has no rule in SettingsRights.plist." = "This setting has no rule in SettingsRights.plist.";
+
+/* NBSettings/NBAuthorization.m:182 */
+"That value isn't allowed." = "That value isn't allowed.";
+
+/* NBSettings/NBAuthorization.m:184 */
+"This computer doesn't support that setting." = "This computer doesn't support that setting.";
+
+/* NBSettings/NBAuthorization.m:186 */
+"The change couldn't be made." = "The change couldn't be made.";
+
+/* NBSettings/NBAuthorization.m:188 */
+"There's already an account with that name." = "There's already an account with that name.";
+
+/* NBSettings/NBAuthorization.m:190 */
+"That's the only administrator. Make another account an administrator first." = "That's the only administrator. Make another account an administrator first.";
+
+/* NBSettings/NBAuthorization.m:193 */
+"That account is logged in at the computer's screen." = "That account is logged in at the computer's screen.";
+
+/* NBSettings/NBAuthorization.m:195 */
+"An update is already being checked for, downloaded or installed." = "An update is already being checked for, downloaded or installed.";
+
+/* NBSettings/NBAuthorization.m:199 */
+"The settings helper (org.nextbsd.SettingsHelper) isn't available." = "The settings helper (org.nextbsd.SettingsHelper) isn't available.";
+
+/* NBSettings/NBAuthorizationPanel.m:196 */
+"Allow changes?" = "Allow changes?";
+
+/* NBSettings/NBAuthorizationPanel.m:201 */
+"%@ wants to %@. Your account (%@) has no password, so none is asked for." = "%@ wants to %@. Your account (%@) has no password, so none is asked for.";
+
+/* NBSettings/NBAuthorizationPanel.m:207 */
+"Allow" = "Allow";
+
+/* NBSettings/NBAuthorizationPanel.m:231 */
+"%@ wants to make changes." = "%@ wants to make changes.";
+
+/* NBSettings/NBAuthorizationPanel.m:237 */
+"Enter your password to allow this: %@." = "Enter your password to allow this: %@.";
+
+/* NBSettings/NBAuthorizationPanel.m:238 */
+"Enter an administrator's name and password to allow this: %@." = "Enter an administrator's name and password to allow this: %@.";
+
+/* NBSettings/NBAuthorizationPanel.m:245 */
+"Name:" = "Name:";
+
+/* NBSettings/NBAuthorizationPanel.m:258 */
+"Password:" = "Password:";
+
+/* NBSettings/NBAuthorizationPanel.m:276 */
+"Unlock" = "Unlock";
+
+/* NBSettings/NBAuthorizationPanel.m:453 */
+"The settings helper isn't available." = "The settings helper isn't available.";
+
+/* NBSettings/NBAuthorizationPanel.m:455 */
+"Only the user at the screen can unlock." = "Only the user at the screen can unlock.";
+
+/* NBSettings/NBAuthorizationPanel.m:458 */
+"Click the lock to prevent further changes." = "Click the lock to prevent further changes.";
